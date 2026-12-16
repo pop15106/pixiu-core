@@ -1,29 +1,6 @@
-# Testing Requirements
+# 測試與驗證
 
-## Minimum Test Coverage: 80%
-
-Test Types (ALL required):
-1. **Unit Tests** - Individual functions, utilities, components
-2. **Integration Tests** - API endpoints, database operations
-3. **E2E Tests** - Critical user flows (framework chosen per language)
-
-## Test-Driven Development
-
-MANDATORY workflow:
-1. Write test first (RED)
-2. Run test - it should FAIL
-3. Write minimal implementation (GREEN)
-4. Run test - it should PASS
-5. Refactor (IMPROVE)
-6. Verify coverage (80%+)
-
-## Troubleshooting Test Failures
-
-1. Use **tdd-guide** agent
-2. Check test isolation
-3. Verify mocks are correct
-4. Fix implementation, not tests (unless tests are wrong)
-
-## Agent Support
-
-- **tdd-guide** - Use PROACTIVELY for new features, enforces write-tests-first
+- 驗證強度跟變更相符：有測試框架的專案，先寫能重現問題的測試再修；沒有測試的舊系統，改用重現步驟、模擬資料、SQL 前後比對或實際執行紀錄當證據。
+- 不為了湊覆蓋率新增測試框架或依賴。
+- 測試失敗先修實作；只有確認測試本身錯才改測試，且要說明原因。
+- 回報時分清「已驗證」與「未驗證」，不把推論寫成結果。

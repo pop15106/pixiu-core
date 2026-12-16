@@ -125,6 +125,10 @@ function resolveCapabilities(request, manifest, options = {}) {
   const required = ranked.filter(item => item.capability.requiredWhenMatched === true);
   const optional = ranked.filter(item => item.capability.requiredWhenMatched !== true);
   const selectedRanked = [];
+  // 已選能力的 suppresses 會排除較低順位、內容重疊的能力（例如 Legacy Java 修 bug 不再帶 TDD）。
+  const isSuppressed = item => selectedRanked.some(selectedItem =>
+    Array.isArray(selectedItem.capability.suppresses) &&
+    selectedItem.capability.suppresses.includes(item.capability.id));
 
   for (const item of required) {
     if (selectedRanked.length >= maxCapabilities) break;
@@ -132,6 +136,7 @@ function resolveCapabilities(request, manifest, options = {}) {
   }
   for (const item of optional) {
     if (selectedRanked.length >= maxCapabilities) break;
+    if (isSuppressed(item)) continue;
     selectedRanked.push(item);
   }
 

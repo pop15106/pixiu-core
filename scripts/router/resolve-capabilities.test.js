@@ -298,3 +298,26 @@ require('node:test')('實際母體保留風險與純文字入口且沒有重複�
     assert.strictEqual(result.capabilities.includes('critical-reasoning'), false, query);
   }
 });
+
+require('node:test')('suppresses 會排除較低順位的重疊能力', () => {
+  const local = {
+    schemaVersion: 1,
+    capabilities: [
+      { id: 'high', keywords: ['bug'], priority: 30, suppresses: ['low'], load: { skills: ['high.md'] } },
+      { id: 'low', keywords: ['bug'], priority: 20, load: { skills: ['low.md'] } },
+      { id: 'other', keywords: ['bug'], priority: 10, load: { skills: ['other.md'] } }
+    ]
+  };
+  const result = resolveCapabilities('修 bug', local);
+  assert.deepStrictEqual(result.capabilities, ['high', 'other']);
+  assert.deepStrictEqual(result.filesToLoad, ['high.md', 'other.md']);
+});
+
+require('node:test')('實際母體：Legacy Java 修 bug 不載入 TDD workflow', () => {
+  const result = safeResolveFromFile('幫我修 PFTZC BK 排程 bug', actualManifestPath());
+  assert.ok(result.capabilities.includes('legacy-java'));
+  assert.strictEqual(result.capabilities.includes('code-implementation'), false);
+  assert.strictEqual(result.filesToLoad.includes('skills/tdd-workflow/SKILL.md'), false);
+  const plain = safeResolveFromFile('幫我修 bug', actualManifestPath());
+  assert.ok(plain.capabilities.includes('code-implementation'));
+});

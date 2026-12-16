@@ -1,3 +1,7 @@
+---
+paths:
+  - "**/rules/**"
+---
 # Rules
 ## Structure
 
