@@ -38,6 +38,10 @@ version: 1.0.0
 
 5. **找不到就直說**：沒有合適的技能時，用一般能力處理，不要硬套不相關的技能。
 
+**書庫 agent（`registered: false`，放在 `agents-library/`）**：這些 agent 沒有註冊成 Claude Code 的 subagent 類型，不能直接用名稱派出。要用時，先讀那份 `.md`：
+- 自己照它的角色和檢查清單做。
+- 或者把內容當成任務說明，交給一般子 agent 執行。依母體治理規則，派子 agent 前要取得當次明確授權。
+
 ## 安全門檻（必須遵守）
 
 | 風險 | 意思 | 怎麼處理 |
@@ -66,6 +70,7 @@ version: 1.0.0
 | `installs` | 內容是否包含安裝外部套件的步驟 |
 | `risk` | R0／R1／R2 |
 | `archived` | true 表示放在 `.agent/skills/` 的舊技能 |
+| `registered` | 只有 agent 才有。true 是常駐的 `agents/`；false 是書庫的 `agents-library/` |
 
 ## 維護
 

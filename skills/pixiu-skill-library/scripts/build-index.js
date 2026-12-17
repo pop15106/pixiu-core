@@ -151,7 +151,7 @@ function entry(type, rel, modules, tiers, zh, upstream) {
   const isUpstream = upstream ? upstream[type].includes(name) : true;
   const source = isUpstream ? 'ecc' : 'pixiu';
   const mod = modules[key] || '';
-  const tier = tiers[rel] || (source === 'pixiu' ? 'pixiu' : 'library');
+  const tier = tiers[rel] || tiers[rel.replace(/^agents-library\//, 'agents/')] || (source === 'pixiu' ? 'pixiu' : 'library');
   const requires = REQUIRES.filter(([, re]) => re.test(text)).map(([label]) => label);
   const installs = INSTALLS.test(text);
   let risk = R2.has(name) ? 'R2' : (R1.has(name) || installs) ? 'R1' : 'R0';
@@ -193,9 +193,28 @@ function build() {
       }
     }
   }
-  for (const [type, dir] of [['agent', 'agents'], ['command', 'commands']]) {
+  // agents/ 是 Claude Code 會註冊的常駐 agent；agents-library/ 是不載入的書庫 agent。
+  for (const [type, dir] of [['agent', 'agents'], ['agent', 'agents-library'], ['command', 'commands']]) {
+    if (!fs.existsSync(path.join(ROOT, dir))) continue;
     for (const f of fs.readdirSync(path.join(ROOT, dir)).sort()) {
-      if (f.endsWith('.md')) items.push(entry(type, `${dir}/${f}`, modules, tiers, zh, upstream));
+      if (!f.endsWith('.md')) continue;
+      const it = entry(type, `${dir}/${f}`, modules, tiers, zh, upstream);
+      if (dir === 'agents-library') { it.registered = false; if (it.tier === 'daily') it.tier = 'library'; }
+      else if (type === 'agent') it.registered = true;
+      items.push(it);
+    }
+  }
+  // rules-library/：從 rules/ 移出、改為按需讀取的規則（rules/ 底下沒有 paths 的規則每次啟動都會載入）。
+  const rulesLib = path.join(ROOT, 'rules-library');
+  if (fs.existsSync(rulesLib)) {
+    const walk = d => fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))
+      .flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+    for (const abs of walk(rulesLib).filter(f => f.endsWith('.md'))) {
+      const rel = path.relative(ROOT, abs).split(path.sep).join('/');
+      const text = fs.readFileSync(abs, 'utf8');
+      const title = (text.match(/^#\s+(.+)$/m) || [, path.basename(rel, '.md')])[1].trim();
+      items.push({ type: 'rule', name: rel.replace(/^rules-library\//, '').replace(/\.md$/, ''), path: rel, source: 'ecc',
+        category: '規則', tier: 'library', autoInvoke: false, zh: '', desc: title, requires: [], installs: false, risk: 'R0' });
     }
   }
   const counts = {};

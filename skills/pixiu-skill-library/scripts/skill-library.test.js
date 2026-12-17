@@ -112,3 +112,21 @@ test('skill-library 不會擠掉任何既有能力（以全部既有關鍵字回
   }
   assert.ok(checked > 100);
 });
+
+test('agents/ 與 agents-library/ 的 registered 標記正確，常駐 agent 不超過 20 個', () => {
+  const agents = index.items.filter(x => x.type === 'agent');
+  for (const a of agents) assert.strictEqual(a.registered, a.path.startsWith('agents/'), a.path);
+  const registered = agents.filter(a => a.registered).length;
+  assert.ok(registered > 0 && registered <= 20, `常駐 agent ${registered} 個`);
+});
+
+test('母體自有指令引用到的 agent 都還在 agents/', () => {
+  const registered = new Set(index.items.filter(x => x.type === 'agent' && x.registered).map(x => x.name));
+  const libraryAgents = index.items.filter(x => x.type === 'agent' && !x.registered).map(x => x.name);
+  for (const c of index.items.filter(x => x.type === 'command' && x.source === 'pixiu')) {
+    const text = fs.readFileSync(path.join(ROOT, c.path), 'utf8');
+    for (const a of libraryAgents) {
+      assert.ok(!new RegExp(`\\b${a}\\b`).test(text) || registered.has(a), `/${c.name} 引用書庫 agent ${a}`);
+    }
+  }
+});
