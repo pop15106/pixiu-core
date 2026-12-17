@@ -19,7 +19,7 @@
 
 ### 2026-12-16 瘦身（分支 `feature/slim-core-20261216`）
 
-- **常駐規則大幅縮小：**Claude Code 會把 `~/.claude/rules`（junction 到本 repo `rules/`）裡沒有 `paths:` 的檔案每次全部載入。原本約 8,500 token，現在約 1,200 token。`prompt-engineering.md`、`hooks.md`、`performance.md`、`patterns.md`、`rules/README.md` 改成編輯相關檔案時才載入。
+- **常駐規則大幅縮小：**Claude Code 會把 `~/.claude/rules`（junction 到本 repo `rules/`）裡沒有 `paths:` 的檔案每次全部載入。原本約 8,500 token，現在約 1,400 token。`prompt-engineering.md`、`hooks.md`、`performance.md`、`patterns.md`、`rules/README.md` 改成編輯相關檔案時才載入。
 - **規則跟母體治理一致：**`rules/common` 改寫成繁中短版，拿掉「不用問就派 Agent」「強制 TDD、80% 覆蓋率」「先 `gh search`」「強制 `feat:` commit 格式」等與 SESSION-BOOTSTRAP、最小實作階梯衝突的內容。新增 `rules/java/`（Java 8 舊系統）。
 - **Router：**實作 manifest 早就有、但 Router 沒處理的 `suppresses`；Legacy Java 修 bug 不再額外載入 TDD workflow。補登 `opus-behavior-core`（新能力 `behavior-core`）。
 - **安裝腳本不再灌爆入口：**`setup_zh.bat` → `Tools/pixiu-init.ps1` 原本會把 `user_rules`、identity、memory-summary 與 26 個 rules 用 `@` 全部匯入 `~/.claude/CLAUDE.md`（約 3 萬 token），也會把 Gemini／Codex 入口寫成全文必讀。現在改呼叫 `scripts/entry-sync` 寫短橋接（會先備份）。
@@ -119,7 +119,7 @@ CR 是一套多輪檢查流程：先弄清楚要解決什麼，再提出判斷�
 
 一次讀進所有規則、技能與歷史紀錄，會增加上下文負擔。目前採用以下方式控制：
 
-- 開始時只讀簡短入口（全域入口＋SESSION-BOOTSTRAP 約 1,500 token）；`rules/common` 常駐約 1,200 token，其他規則用 `paths:` 按檔案類型載入。
+- 開始時只讀簡短入口（全域入口＋SESSION-BOOTSTRAP 約 1,500 token）；`rules/common` 常駐約 1,400 token，其他規則用 `paths:` 按檔案類型載入。
 - 每次需求最多選取三類相關能力。
 - 大型文件分段讀取，每次最多 80 行，整份回傳資料最多 12,000 位元組；特殊字元與附加欄位也計入，必要內容會接著讀完。
 - 同一版本已讀過的規格，以章節與摘要接續使用。
