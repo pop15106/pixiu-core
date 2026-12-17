@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Enable or disable hookify rules interactively
 ---
 

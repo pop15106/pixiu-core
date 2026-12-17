@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Analyze a project and generate PM2 service commands for detected frontend, backend, or database services.
 ---
 

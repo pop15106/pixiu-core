@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: architecture-decision-records
 description: Capture architectural decisions as numbered ADR markdown files in docs/adr/ with context, alternatives considered, consequences, and an index README. Use when the user says 'record this decision' or 'ADR this', chooses between frameworks or databases, discusses trade-offs, or asks why the codebase is shaped this way.
 metadata:

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: projects
 description: List known projects and their instinct statistics
 command: true

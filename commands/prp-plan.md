@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Create comprehensive feature implementation plan with codebase analysis and pattern extraction
 argument-hint: <feature description | path/to/prd.md>
 ---

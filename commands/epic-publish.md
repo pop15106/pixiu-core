@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Publish a validated epic update back to the issue and local cache.
 ---
 

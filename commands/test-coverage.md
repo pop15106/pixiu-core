@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Analyze coverage, identify gaps, and generate missing tests toward the target threshold.
 ---
 

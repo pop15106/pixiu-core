@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: List all configured hookify rules
 ---
 

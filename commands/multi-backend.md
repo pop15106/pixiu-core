@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Run a backend-focused multi-model workflow for APIs, algorithms, data, and business logic.
 ---
 

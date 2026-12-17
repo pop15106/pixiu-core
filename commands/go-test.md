@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Enforce TDD workflow for Go. Write table-driven tests first, then implement. Verify 80%+ coverage with go test -cover.
 ---
 

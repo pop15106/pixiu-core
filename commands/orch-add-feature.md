@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Orchestrate building a brand-new feature end to end — research, plan, TDD, review, gated commit. Wrapper that kicks off the orch-add-feature skill.
 ---
 

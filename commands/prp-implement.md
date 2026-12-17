@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Execute an implementation plan with rigorous validation loops
 argument-hint: <path/to/plan.md>
 ---

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Get help with the hookify system
 ---
 

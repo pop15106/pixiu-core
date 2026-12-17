@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Break an epic into task children without creating task branches.
 ---
 

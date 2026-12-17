@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Fix Rust build errors, borrow checker issues, and dependency problems incrementally. Invokes the rust-build-resolver agent for minimal, surgical fixes.
 ---
 

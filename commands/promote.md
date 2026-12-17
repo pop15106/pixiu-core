@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: promote
 description: Promote project-scoped instincts to global scope
 command: true

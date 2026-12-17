@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Sync epic issue bodies, labels, and local coordination snapshots from GitHub.
 ---
 

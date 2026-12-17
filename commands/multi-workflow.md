@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Run a full multi-model development workflow with research, planning, execution, optimization, and review.
 ---
 

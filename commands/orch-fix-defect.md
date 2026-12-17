@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Orchestrate fixing a bug — reproduce it as a failing regression test, fix to green, review, gated commit. Wrapper for the orch-fix-defect skill.
 ---
 

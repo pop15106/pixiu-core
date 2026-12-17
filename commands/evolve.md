@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: evolve
 description: Analyze instincts and suggest or generate evolved structures
 command: true

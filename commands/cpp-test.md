@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Enforce TDD workflow for C++. Write GoogleTest tests first, then implement. Verify coverage with gcov/lcov.
 ---
 

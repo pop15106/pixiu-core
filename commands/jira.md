@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Retrieve a Jira ticket, analyze requirements, update status, or add comments. Uses the jira-integration skill and MCP or REST API.
 ---
 

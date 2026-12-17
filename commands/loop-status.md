@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Inspect active loop state, progress, failure signals, and recommended intervention.
 ---
 

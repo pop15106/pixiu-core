@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Validate epic readiness, dependencies, and coordination policy.
 ---
 

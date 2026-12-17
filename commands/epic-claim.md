@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Claim an epic issue, stamp coordination state, and sync local ownership.
 ---
 

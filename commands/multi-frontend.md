@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Run a frontend-focused multi-model workflow for components, layouts, animation, and UI polish.
 ---
 

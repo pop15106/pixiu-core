@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Fix Gradle build errors for Android and KMP projects
 ---
 

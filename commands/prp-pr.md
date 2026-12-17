@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: "Alias of /pr for the PRP workflow series. Use when creating a pull request mid-PRP workflow; otherwise use /pr."
 argument-hint: "[base-branch] (default: main)"
 ---

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Sweep blocked epic issues and reopen anything whose dependencies are closed.
 ---
 

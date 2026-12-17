@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: "Generate a lean, problem-first PRD and hand off to /plan for implementation planning."
 argument-hint: "[product/feature idea] (blank = start with questions)"
 ---

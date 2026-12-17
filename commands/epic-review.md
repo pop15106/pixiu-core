@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 description: Mark epic review requested, approved, or changes requested.
 ---
 
