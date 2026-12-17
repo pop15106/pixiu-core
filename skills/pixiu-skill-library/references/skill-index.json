@@ -3752,7 +3752,7 @@
    "tier": "pixiu",
    "autoInvoke": true,
    "zh": "",
-   "desc": "Use when checking whether the second brain is usable, when query-second-brain-nvidia.ps1 fails, or when diagnosing Qdrant, n8n, NVIDIA embedding, sandbox, runtime, or connectivity boundaries.",
+   "desc": "Use when checking whether the second brain is usable or up to date, when query-second-brain-nvidia.ps1 fails, when the user asks whether to sync, or when diagnosing Qdrant, NVIDIA embedding, sandbox, runtime, or connectivity boundaries.",
    "requires": [],
    "installs": false,
    "risk": "R0"
