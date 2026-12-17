@@ -775,6 +775,56 @@
         "contexts": [],
         "governance": []
       }
+    },
+    {
+      "id": "skill-library",
+      "summary": "查詢母體技能目錄，從 400 多個技能、agent、指令中找出最合適的一項再載入；R2 風險項目需當次明確同意。",
+      "keywords": [
+        "技能目錄",
+        "找技能",
+        "查技能",
+        "有沒有技能",
+        "有什麼技能",
+        "哪個技能",
+        "用什麼技能",
+        "技能庫",
+        "skill library",
+        "find skill",
+        "which skill",
+        "影片",
+        "剪輯",
+        "動畫",
+        "行銷",
+        "社群",
+        "貼文",
+        "品牌",
+        "seo",
+        "報關",
+        "稅則",
+        "貿易",
+        "供應鏈",
+        "物流",
+        "採購",
+        "家用網路",
+        "vlan",
+        "vpn",
+        "機器學習",
+        "pytorch",
+        "kubernetes",
+        "docker",
+        "競品",
+        "募資",
+        "效能優化",
+        "benchmark",
+        "無障礙",
+        "前端設計"
+      ],
+      "priority": 5,
+      "load": {
+        "skills": [
+          "skills/pixiu-skill-library/SKILL.md"
+        ]
+      }
     }
   ]
 }
