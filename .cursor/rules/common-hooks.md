@@ -1,6 +1,7 @@
 ---
-description: "Hooks system: types, auto-accept permissions, TodoWrite best practices"
-alwaysApply: true
+description: "Hooks 說明（編輯 hooks 時）"
+globs: **/hooks/**,**/hooks.json,**/.claude/settings*.json,**/scripts/hooks/**
+alwaysApply: false
 ---
 # Hooks System
 

@@ -44,7 +44,10 @@
         "governance": [
           "vault/governance/minimal-implementation-ladder.md"
         ]
-      }
+      },
+      "suppresses": [
+        "code-implementation"
+      ]
     },
     {
       "id": "code-implementation",
@@ -558,6 +561,27 @@
           "vault/identity/founder-profile.md",
           "vault/identity/agent-persona.md"
         ],
+        "governance": []
+      }
+    },
+    {
+      "id": "behavior-core",
+      "summary": "跨模型行為骨幹（認知／資訊／行動／溝通／安全五層）；只在行為設計或使用者明確要求時載入。",
+      "keywords": [
+        "行為骨幹",
+        "opus 規則",
+        "opus規則",
+        "五層治理",
+        "可移植規範",
+        "agent 人格對齊",
+        "agent 行為設計"
+      ],
+      "priority": 35,
+      "load": {
+        "skills": [
+          "skills/opus-behavior-core/SKILL.md"
+        ],
+        "contexts": [],
         "governance": []
       }
     },

@@ -17,7 +17,17 @@
 
 ## 目前完成到哪裡？
 
-更新日期：2026-11-12。
+### 2026-12-16 瘦身（分支 `feature/slim-core-20261216`）
+
+- **常駐規則大幅縮小：**Claude Code 會把 `~/.claude/rules`（junction 到本 repo `rules/`）裡沒有 `paths:` 的檔案每次全部載入。原本約 8,500 token，現在約 1,400 token。`prompt-engineering.md`、`hooks.md`、`performance.md`、`patterns.md`、`rules/README.md` 改成編輯相關檔案時才載入。
+- **規則跟母體治理一致：**`rules/common` 改寫成繁中短版，拿掉「不用問就派 Agent」「強制 TDD、80% 覆蓋率」「先 `gh search`」「強制 `feat:` commit 格式」等與 SESSION-BOOTSTRAP、最小實作階梯衝突的內容。新增 `rules/java/`（Java 8 舊系統）。
+- **Router：**實作 manifest 早就有、但 Router 沒處理的 `suppresses`；Legacy Java 修 bug 不再額外載入 TDD workflow。補登 `opus-behavior-core`（新能力 `behavior-core`）。
+- **安裝腳本不再灌爆入口：**`setup_zh.bat` → `Tools/pixiu-init.ps1` 原本會把 `user_rules`、identity、memory-summary 與 26 個 rules 用 `@` 全部匯入 `~/.claude/CLAUDE.md`（約 3 萬 token），也會把 Gemini／Codex 入口寫成全文必讀。現在改呼叫 `scripts/entry-sync` 寫短橋接（會先備份）。
+- **清理：**移除 `.agent/` 下 4 個巢狀自我複製目錄（312 檔與上層相同、1 檔是上層的舊版）、`README.md.bak_*`、空白 recap 檔。`.cursor/rules` 鏡像同步成新版。
+- 完整說明、結構圖、測試與導入步驟見 [瘦身改版說明](docs/validation/20261216-slim-core.md)。
+
+### 2026-11-12
+
 
 - **工作機與 GitHub：**本次修正已提交並同步到 `master`，功能版本為 [`980f6a2`](https://github.com/pop15106/pixiu-core/commit/980f6a2137ea53348d5e39ba1507d11a4d5489e2)。補上讀取大小、目錄連結與匯入失敗保留的檢查，並釐清工具操作的目標與授權範圍。
 - **CR：**已補上風險處置檢查。只填「已接受」或「已解決」，還不能算驗收完成。
@@ -25,7 +35,7 @@
 - **工作規則：**已釐清平台權限、使用者授權與母體規則的關係。沿用有效授權繼續工作；遇到安全或權限拒絕時，停止該動作並說明原因。
 - **ChatGPT：**11 月 12 日修正版通過 39 項相關測試、11 組啟動指令檢查與完整來源核對；正式安裝仍被平台安全掃描拒絕，**目前尚未安裝**。平台沒有提供具體原因，待安裝版本已保留，原有 Pro析、X析及 Podcast 技能維持原狀。完整結果見[查核與安裝紀錄](docs/validation/20261112-chatgpt-skill-audit.md)。
 
-目前主要來源包含 **24 類能力、100 份技能規格與 159 份工作流程**。這些內容集中保存，使用時只取需要的部分。最新驗證結果可看 [GitHub Actions](https://github.com/pop15106/pixiu-core/actions)。
+目前主要來源包含 **25 類能力、100 份技能規格與 80 份工作流程**（舊數字 159 含已刪除的巢狀重複目錄）。這些內容集中保存，使用時只取需要的部分。最新驗證結果可看 [GitHub Actions](https://github.com/pop15106/pixiu-core/actions)。
 
 ## 怎麼開始？
 
@@ -109,7 +119,7 @@ CR 是一套多輪檢查流程：先弄清楚要解決什麼，再提出判斷�
 
 一次讀進所有規則、技能與歷史紀錄，會增加上下文負擔。目前採用以下方式控制：
 
-- 開始時只讀簡短入口。
+- 開始時只讀簡短入口（全域入口＋SESSION-BOOTSTRAP 約 1,500 token）；`rules/common` 常駐約 1,400 token，其他規則用 `paths:` 按檔案類型載入。
 - 每次需求最多選取三類相關能力。
 - 大型文件分段讀取，每次最多 80 行，整份回傳資料最多 12,000 位元組；特殊字元與附加欄位也計入，必要內容會接著讀完。
 - 同一版本已讀過的規格，以章節與摘要接續使用。
@@ -125,6 +135,13 @@ CR 是一套多輪檢查流程：先弄清楚要解決什麼，再提出判斷�
 
 ```powershell
 node scripts/critical-relay/test-runner.js
+```
+
+只改了規則、Router 或入口時，可以先跑這組快速檢查：
+
+```powershell
+node --test scripts/router/resolve-capabilities.test.js scripts/router/resource-policy.test.js scripts/performance/lazy-loading-integration.test.js scripts/performance/measure-core-startup.test.js
+node scripts/skills/validate-skill-metadata.js skills
 ```
 
 測試會保存結果與證據。工作機的安裝、還原與服務整合有各自的檢查，完整入口請看 [DevSpace 說明](scripts/devspace-portable/WORKFLOW.zh-TW.md)。

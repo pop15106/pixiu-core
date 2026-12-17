@@ -1,33 +1,11 @@
 ---
-description: "Security: mandatory checks, secret management, response protocol"
+description: "安全底線"
 alwaysApply: true
 ---
-# Security Guidelines
+# 安全
 
-## Mandatory Security Checks
-
-Before ANY commit:
-- [ ] No hardcoded secrets (API keys, passwords, tokens)
-- [ ] All user inputs validated
-- [ ] SQL injection prevention (parameterized queries)
-- [ ] XSS prevention (sanitized HTML)
-- [ ] CSRF protection enabled
-- [ ] Authentication/authorization verified
-- [ ] Rate limiting on all endpoints
-- [ ] Error messages don't leak sensitive data
-
-## Secret Management
-
-- NEVER hardcode secrets in source code
-- ALWAYS use environment variables or a secret manager
-- Validate that required secrets are present at startup
-- Rotate any secrets that may have been exposed
-
-## Security Response Protocol
-
-If security issue found:
-1. STOP immediately
-2. Use **security-reviewer** agent
-3. Fix CRITICAL issues before continuing
-4. Rotate any exposed secrets
-5. Review entire codebase for similar issues
+- 不硬編碼密碼、token、金鑰；發現已外洩的秘密要提醒輪替。
+- SQL 用參數化；輸出到頁面要跳脫；使用者輸入在系統邊界驗證。
+- 錯誤訊息與 log 不洩漏個資、帳密、內部主機資訊。
+- 發現既有安全問題：先回報並提出修法，未經同意不擴大修改範圍。
+- 深入檢查時再載入 security-review Skill。

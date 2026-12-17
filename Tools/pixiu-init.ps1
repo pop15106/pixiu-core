@@ -98,109 +98,25 @@ if (-not (Test-Path $ClaudeDir)) { New-Item -ItemType Directory -Path $ClaudeDir
 if (-not (Test-Path $GeminiDir)) { New-Item -ItemType Directory -Path $GeminiDir -Force | Out-Null }
 if (-not (Test-Path $CodexDir)) { New-Item -ItemType Directory -Path $CodexDir -Force | Out-Null }
 
-$claudeLines = @(
-    '# Pixiu Global Claude Code Configuration',
-    '',
-    '> Resolve Pixiu core in this order: PIXIU_CORE, PIXIU_CORE_PATH, then %USERPROFILE%\.pixiu-core.',
-    "> Stable local core: $StableCorePath",
-    '',
-    '## Vault Init',
-    '',
-    "@$StableCorePath\vault\README.md",
-    "@$StableCorePath\user_rules.md",
-    "@$StableCorePath\vault\identity\founder-profile.md",
-    "@$StableCorePath\vault\identity\agent-persona.md",
-    "@$StableCorePath\vault\memory\memory-summary.md",
-    '',
-    '## ECC Common Rules',
-    ''
-)
-
-$ruleFiles = @(
-    'rules\README.md',
-    'rules\common\agents.md',
-    'rules\common\coding-style.md',
-    'rules\common\development-workflow.md',
-    'rules\common\git-workflow.md',
-    'rules\common\hooks.md',
-    'rules\common\security.md',
-    'rules\common\testing.md',
-    'rules\common\performance.md',
-    'rules\common\patterns.md',
-    'rules\common\prompt-engineering.md',
-    'rules\typescript\coding-style.md',
-    'rules\typescript\patterns.md',
-    'rules\typescript\testing.md',
-    'rules\python\coding-style.md',
-    'rules\python\patterns.md',
-    'rules\python\testing.md',
-    'rules\golang\coding-style.md',
-    'rules\golang\patterns.md',
-    'rules\golang\testing.md',
-    'rules\kotlin\coding-style.md',
-    'rules\kotlin\patterns.md',
-    'rules\kotlin\testing.md',
-    'rules\cpp\coding-style.md',
-    'rules\cpp\security.md',
-    'rules\cpp\testing.md'
-)
-
-foreach ($rel in $ruleFiles) {
-    if (Test-Path (Join-Path $StableCorePath $rel)) {
-        $claudeLines += "@$StableCorePath\$rel"
+# [4]-[6] Claude / Gemini / Codex global entries
+# Short routing bridges only (bootstrap + capability router). No @imports of user_rules,
+# identity, memory or rules: those load on demand. Same templates as scripts/entry-sync.
+$entrySync = Join-Path $SourceCorePath 'scripts\entry-sync\Sync-PixiuGlobalEntries.ps1'
+if (Test-Path $entrySync -PathType Leaf) {
+    try {
+        & $entrySync -Action Apply -ConfirmApply -CorePath $StableCorePath
+        Write-Host "[OK] ~/.claude/CLAUDE.md, ~/.gemini/GEMINI.md, ~/.codex/AGENTS.md (entry-sync, backup kept)" -ForegroundColor Green
+        $codexAgents = Join-Path $CodexDir 'AGENTS.md'
+        if (Test-Path $codexAgents -PathType Leaf) {
+            Copy-Item -LiteralPath $codexAgents -Destination (Join-Path $CodexDir 'instructions.md') -Force
+            Write-Host "[OK] ~/.codex/instructions.md (same as AGENTS.md)" -ForegroundColor Green
+        }
+    } catch {
+        Write-Host "[WARN] entry-sync failed, global entries unchanged: $_" -ForegroundColor Yellow
     }
+} else {
+    Write-Host "[WARN] entry-sync not found, global entries not updated: $entrySync" -ForegroundColor Yellow
 }
-# [4] ~/.claude/CLAUDE.md
-Write-Utf8NoBom -Path (Join-Path $ClaudeDir 'CLAUDE.md') -Text ($claudeLines -join "`r`n")
-Write-Host "[OK] ~/.claude/CLAUDE.md" -ForegroundColor Green
-
-$geminiText = @(
-    '## PixiuCore Startup Rules',
-    '',
-    'At the start of each session, resolve the core path in this order:',
-    '1. Use `PIXIU_CORE` when it exists.',
-    '2. Otherwise use `PIXIU_CORE_PATH` when it exists.',
-    '3. Otherwise use `%USERPROFILE%\.pixiu-core`.',
-    '',
-    'Read these files first:',
-    '1. `%PIXIU_CORE%\vault\README.md`',
-    '2. `%PIXIU_CORE%\user_rules.md`',
-    '3. `%PIXIU_CORE%\vault\identity\founder-profile.md`',
-    '4. `%PIXIU_CORE%\vault\identity\agent-persona.md`',
-    '5. `%PIXIU_CORE%\vault\memory\memory-summary.md`',
-    '',
-    'Do not load the whole core folder. Read only the needed rules, skills, memory, and context files.'
-) -join "`r`n"
-# [5] ~/.gemini/GEMINI.md
-Write-Utf8NoBom -Path (Join-Path $GeminiDir 'GEMINI.md') -Text $geminiText
-Write-Host "[OK] ~/.gemini/GEMINI.md" -ForegroundColor Green
-
-$codexText = @(
-    '### PixiuCore Startup Rules',
-    '',
-    'At the start of each session, resolve the core path in this order:',
-    '1. Use `PIXIU_CORE` when it exists.',
-    '2. Otherwise use `PIXIU_CORE_PATH` when it exists.',
-    '3. Otherwise use `%USERPROFILE%\.pixiu-core`.',
-    '',
-    'Read these files first:',
-    '1. `%PIXIU_CORE%\vault\README.md`',
-    '2. `%PIXIU_CORE%\user_rules.md`',
-    '3. `%PIXIU_CORE%\vault\identity\founder-profile.md`',
-    '4. `%PIXIU_CORE%\vault\identity\agent-persona.md`',
-    '5. `%PIXIU_CORE%\vault\memory\memory-summary.md`',
-    '',
-    'If the current project is PCLMS, also read:',
-    '- `%PIXIU_CORE%\vault\context\pclms-overview.md`',
-    '- `%PIXIU_CORE%\vault\context\tech-stack.md`',
-    '',
-    'Do not load the whole core folder. Read only the needed rules, skills, memory, and context files.'
-) -join "`r`n"
-# [6] ~/.codex/AGENTS.md + instructions.md
-Write-Utf8NoBom -Path (Join-Path $CodexDir 'AGENTS.md') -Text $codexText
-Write-Utf8NoBom -Path (Join-Path $CodexDir 'instructions.md') -Text $codexText
-Write-Host "[OK] ~/.codex/AGENTS.md" -ForegroundColor Green
-Write-Host "[OK] ~/.codex/instructions.md" -ForegroundColor Green
 
 # [7] GitHub Copilot - 專案層級指令檔
 $copilotInstructionsPath = Join-Path $SourceCorePath '.github\copilot-instructions.md'

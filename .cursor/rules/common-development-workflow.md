@@ -1,33 +1,17 @@
 ---
-description: "Development workflow: plan, TDD, review, commit pipeline"
+description: "開發流程：先讀現有程式、最小實作、驗證"
 alwaysApply: true
 ---
-# Development Workflow
+# 開發流程
 
-> This rule extends the git workflow rule with the full feature development process that happens before git operations.
+1. **先讀現有程式**：先在目前 repo 找既有寫法、共用元件與相同功能，確認版本（例如 Java 8、JSP、舊框架）再動手。
+2. **最小實作**：依 `vault/governance/minimal-implementation-ladder.md`，只改需求所需範圍；不順手重構、不新增依賴。
+3. **外部查詢的界線**：需要外部資料時查官方文件為主；不得把公司程式碼、系統名、客戶資料、主機或帳號放進外部搜尋（含 `gh search`、網頁搜尋）。
+4. **可驗證目標**：「修好、優化、改善」先轉成可驗證的成功標準；多步驟任務列出「步驟 → 驗證方式」。
+5. **驗證**：依 `rules/common/testing.md` 做與變更相符的驗證，如實回報未驗證項目。
+   - 判斷「完成」只看實際測試或執行輸出（指令、結果、證據路徑）；不能拿自己或子 Agent 寫的總結當證據。
+6. **提交**：依 `rules/common/git-workflow.md`。
 
-The Feature Implementation Workflow describes the development pipeline: planning, TDD, code review, and then committing to git.
-
-## Feature Implementation Workflow
-
-1. **Plan First**
-   - Use **planner** agent to create implementation plan
-   - Identify dependencies and risks
-   - Break down into phases
-
-2. **TDD Approach**
-   - Use **tdd-guide** agent
-   - Write tests first (RED)
-   - Implement to pass tests (GREEN)
-   - Refactor (IMPROVE)
-   - Verify 80%+ coverage
-
-3. **Code Review**
-   - Use **code-reviewer** agent immediately after writing code
-   - Address CRITICAL and HIGH issues
-   - Fix MEDIUM issues when possible
-
-4. **Commit & Push**
-   - Detailed commit messages
-   - Follow conventional commits format
-   - See the git workflow rule for commit message format and PR process
+## 硬規則
+- **刪除或覆蓋資料前先問**：刪檔、覆寫既有檔、DB DELETE/UPDATE/TRUNCATE、`git reset --hard`、force push 等動作，先列出目標與影響，取得使用者明確同意才執行；能先備份就先備份。
+- **重要決定留一行紀錄**：方案取捨、範圍變更、風險接受等，在該工作的紀錄檔（work record、recap 或 PR 說明）寫一行「日期｜決定｜理由｜證據」，方便事後比對；不另開新檔、不記瑣碎操作。

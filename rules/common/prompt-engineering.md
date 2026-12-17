@@ -1,4 +1,15 @@
 ---
+paths:
+  - "**/SKILL.md"
+  - "**/CLAUDE.md"
+  - "**/AGENTS.md"
+  - "**/GEMINI.md"
+  - "**/CODEX.md"
+  - "**/*prompt*"
+  - "**/rules/**/*.md"
+  - "**/agents/*.md"
+  - "**/commands/*.md"
+  - "**/vault/bootstrap/*.md"
 trigger: semantic
 alwaysApply: false
 readAt: on-demand

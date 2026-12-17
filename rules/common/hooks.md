@@ -1,3 +1,10 @@
+---
+paths:
+  - "**/hooks/**"
+  - "**/hooks.json"
+  - "**/.claude/settings*.json"
+  - "**/scripts/hooks/**"
+---
 # Hooks System
 
 ## Hook Types

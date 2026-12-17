@@ -9,19 +9,19 @@
 - Router：`node scripts/router/resolve-capabilities.js "<本次需求>"`
 - Metadata 驗證：`node scripts/skills/validate-skill-metadata.js skills`
 
-## 目前盤點（基準 2026-07-27；Skill 數量於 2026-09-23 更新）
+## 目前盤點（基準 2026-12-16）
 
 | 類型 | 數量 | 說明 |
 |---|---:|---|
-| Canonical Skill 文件 | 97 | `skills/` 下 96 個 `SKILL.md`，加上 `skills/INDEX.md` 路由索引 |
-| Portable Skill 發佈目錄 | 93 | `.agents/skills/`；供 OpenAI／Codex 可攜發佈，不是 canonical 真源 |
-| Commands | 59 | `commands/*.md` |
+| Canonical Skill 文件 | 101 | `skills/` 下 100 個 `SKILL.md`，加上 `skills/INDEX.md` 路由索引；啟用 20 個，其餘 80 個為參考層（`disable-model-invocation`） |
+| Portable Skill 發佈目錄 | 98 | `.agents/skills/`；供 OpenAI／Codex 可攜發佈，不是 canonical 真源（缺 `pixiu-agent-router`、`skill-opt`） |
+| Capabilities | 25 | `vault/capabilities/capability-manifest.json` |
+| Commands | 60 | `commands/*.md` |
 | Agents | 27 | `agents/*.md` |
-| Workflows | 79 | `.agent/workflows/*.md` |
-| Rules | 51 | `rules/**/*.md` |
-| Fleet entries | 30 | `fleet.json` |
+| Workflows | 80 | `.agent/workflows/*.md`（2026-12-16 已移除巢狀重複的 `.agent/workflows/workflows/`） |
+| Rules | 53 | `rules/**/*.md`；常駐只有 `rules/common/` 中沒有 `paths:` 的 6 個檔 |
 
-除 Skill 數量已於 2026-09-23 重新盤點外，其餘數量仍代表 2026-07-27 的 repository 快照。新增、刪除或搬移能力後，先執行 README 的「快速盤點指令」與 Lazy Loading 驗證，再更新本表。
+新增、刪除或搬移能力後，先執行 README 的驗證指令，再更新本表。
 
 ## 載入原則
 
