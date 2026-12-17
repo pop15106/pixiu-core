@@ -2,7 +2,7 @@
 name: doc-updater
 description: ドキュメントとコードマップのスペシャリスト。コードマップとドキュメントの更新に積極的に使用してください。/update-codemapsと/update-docsを実行し、docs/CODEMAPS/*を生成し、READMEとガイドを更新します。
 tools: ["Read", "Write", "Edit", "Bash", "Grep", "Glob"]
-model: opus
+model: haiku
 ---
 
 # ドキュメント & コードマップスペシャリスト
@@ -386,7 +386,7 @@ function extractJSDoc(pattern: string) {
 - [x] 古い参照なし
 
 ### 影響
-🟢 低 - ドキュメントのみ、コード変更なし
+ 低 - ドキュメントのみ、コード変更なし
 
 完全なアーキテクチャ概要についてはdocs/CODEMAPS/INDEX.mdを参照してください。
 ```
