@@ -34,14 +34,15 @@ If the query script fails with `Unable to connect to the remote server` but Qdra
 
 ## Manual Sync
 
-Only the user starts a sync. Suggest it when the vault is newer than the last sync; do not run it unless the user asks in this conversation, because it sends vault text to the embedding endpoint and deletes stale points.
+Only the user starts a sync. The normal way is the memory console (記憶管理台, http://127.0.0.1:4180): on the 第二大腦 page, press 同步 and confirm; progress and output show on the page. Suggest it when the vault is newer than the last sync; do not run it yourself unless the user asks in this conversation, because it sends changed vault text to the embedding endpoint and deletes stale points.
+
+Command-line equivalent:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "$env:SECOND_BRAIN_PATH\scripts\sync-vault-to-qdrant.ps1"
-# 只看會清掉幾筆過時分塊、不刪除：加 -PreviewCleanup
 ```
 
-If the sync warns that the stale ratio exceeds 0.5, check that the vault path is correct before suggesting `-ForceCleanup`.
+If more than half of the existing points would be deleted, the sync holds cleanup back and records the reason in `last-sync.json` (`stale_cleanup_skipped`). Check that the vault path is correct before suggesting 強制清除並同步 in the console, or `-ForceStaleCleanup` on the command line.
 
 ## Evidence Rules
 
