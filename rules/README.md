@@ -1,3 +1,6 @@
+---
+paths: ["rules/**"]
+---
 # Rules
 ## Structure
 
@@ -5,20 +8,8 @@ Rules are organized into a **common** layer plus **language-specific** directori
 
 ```
 rules/
-├── common/          # Language-agnostic principles (always install)
-│   ├── coding-style.md
-│   ├── git-workflow.md
-│   ├── testing.md
-│   ├── performance.md
-│   ├── patterns.md
-│   ├── hooks.md
-│   ├── agents.md
-│   └── security.md
-├── typescript/      # TypeScript/JavaScript specific
-├── python/          # Python specific
-├── golang/          # Go specific
-├── swift/           # Swift specific
-└── php/             # PHP specific
+├── common/          # Language-agnostic principles (always loaded)
+└── <language>/      # One directory per language or framework, loaded by `paths` frontmatter
 ```
 
 - **common/** contains universal principles — no language-specific code examples.

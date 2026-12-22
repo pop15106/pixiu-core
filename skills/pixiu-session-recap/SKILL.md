@@ -1,6 +1,6 @@
 ---
 name: pixiu-session-recap
-description: Pixiu 版 Session Recap。整合 Claude Code 2.1.108+ 的 /recap 功能；當使用者輸入 recap/摘要/現在到哪了/下一步，或階段結束、session 恢復時，必須產出結構化摘要並立即把當前 recap 內容寫入 vault/memory/recaps，供下次 session 或 Codex 稽核使用。
+description: Pixiu 版 Session Recap。使用者輸入 recap／摘要／現在到哪了／下一步，或恢復 session 時，產出結構化摘要並寫入 vault/memory/recaps，供下次 session 或 Codex 稽核使用（Stop／SessionEnd 時另有 hook 自動寫入）。
 origin: Pixiu
 version: 0.3.9
 layer_binding: L3-流程 / L5-經驗 / L6-校準
@@ -9,7 +9,7 @@ language: zh-TW
 
 # Pixiu Session Recap
 
-> 對應 Claude Code 2.1.108 的 `/recap` 功能。
+> 對應 Claude Code 的 `/recap` 功能。
 > 目的：把「人類記憶斷點」這件事交給工具，讓長 session 回來就能無痛接續。
 
 ---

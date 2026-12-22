@@ -1,6 +1,6 @@
 ---
 name: pixiu-agent-router
-description: Route PixiuCore agent definitions into Codex workflows. Use when the user asks for Pixiu agent routing, agent team/fleet mode, sub-agent dispatch, parallel agent work, code review agents, security/build/verification agents, or wants Codex to choose from PixiuCore agents/*.md and inject those instructions into built-in Codex explorer/worker/default subagents.
+description: Codex only. Route PixiuCore agent definitions into Codex's built-in explorer/worker/default subagents when the user asks Codex for Pixiu agent routing, agent team/fleet mode, or parallel agent work. In Claude Code the Pixiu agents are registered directly, so use them by name instead of this skill.
 ---
 
 # Pixiu Agent Router
