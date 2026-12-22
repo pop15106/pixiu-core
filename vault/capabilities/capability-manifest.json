@@ -757,6 +757,29 @@
       }
     },
     {
+      "id": "second-brain-search",
+      "summary": "查第二大腦：Pixiu 記憶／recap 混合搜尋（關鍵字＋語意），結果回原檔驗證。",
+      "keywords": [
+        "第二大腦",
+        "查第二大腦",
+        "以前怎麼處理",
+        "之前處理過",
+        "之前那個案子",
+        "過去紀錄",
+        "歷史紀錄",
+        "混合搜尋",
+        "hybrid search"
+      ],
+      "priority": 36,
+      "load": {
+        "skills": [
+          "skills/second-brain-search/SKILL.md"
+        ],
+        "contexts": [],
+        "governance": []
+      }
+    },
+    {
       "id": "second-brain",
       "summary": "第二大腦、Qdrant、n8n 與 Embedding 健檢。",
       "keywords": [

@@ -37,6 +37,7 @@ Pro析／/prostyle 與 X析／/xstyle 先讀對應 `skills/analyze-pro-style/SKI
 ## 記憶路由
 一般 Session 不讀完整 `vault/memory/memory-summary.md`、recap 或 decisions。
 只有使用者提到舊決策、之前進度、接續工作、recap 或跨專案經驗時，先讀 `vault/memory/SESSION-INDEX.md`，再讀命中的原文。
+查問題／修 bug 等工作先背景派 `experience-scout` 查經驗（已獲同意；見 `skills/second-brain-search`）。
 
 ## 治理路由
 - 實作、修 bug、重構：`vault/governance/minimal-implementation-ladder.md`
