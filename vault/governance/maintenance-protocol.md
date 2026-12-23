@@ -96,6 +96,14 @@ summary: 維護協議：檔案修改權限分級、教訓迴路、精簡門檻�
 4. **重建優先於修補**：Qdrant 只是可重建索引（既有 decision）。同步規則改動後，直接全量重建一次比逐筆修補可靠。
 5. **隔離區定時清除（使用者 2026-07-07 授權）**：`_auto-quarantine/`（審查判為作廢的 auto recap）內檔案 mtime 滿 30 天 → 真刪。安全前提三條同時成立才清：(a) 隔離區已排除 Qdrant 同步（第 1 點）故不在知識通道；(b) 屬作廢態、不進審查；(c) 有價值者已升格為 `decision`／`observation`（在白名單、全 AI 可讀）。因此清除「原料」不影響「知識層」讀取。執行者：`daily-review` 每日收尾順手清超期檔。此為刪除硬閘門的**具名豁免**（僅限 `_auto-quarantine/` 且滿 30 天），需同步進 `user_rules.md`；回貼前 AI 依本條執行清除視同已獲授權。
 
+6. **Drive 鏡像同步（使用者 2026-11-20 授權）**：`memory/`（排除 `_auto-quarantine/`）單向鏡像到 Google Drive「記憶庫」資料夾（Drive 根目錄 ID 記在 `memory/_drive-sync-manifest.json`），目的是讓使用者能從本機以外的裝置／帳號讀取記憶內容；本機 vault 仍是唯一正本，Drive 只是只讀鏡像，governance 規則與 n8n/Qdrant second-brain 同步一律仍對本機讀取，不改讀取源。
+   - **範圍**：`memory/recaps/`（排除 `_auto-quarantine/`）、`memory/agent-learning/`（含全部子資料夾）、`memory/decisions/`、`memory/` 根層散檔（`SESSION-INDEX.md`、`memory-summary.md`、`auto-mode-audit.log`、`skill-opt-log.md`、`skill-opt-rejected.md`、`vault-archive-convention.md`）。點檔（`.gitkeep` 等）不同步。
+   - **Drive 結構**：recap 以專案為資料夾（`記憶庫/<Project>/`，不分月），`agent-learning/`、`decisions/` 則完整鏡像本機子資料夾結構，根層散檔直接放 `記憶庫/` 根目錄。
+   - **執行時機**：跟 `daily-memory-review` 排程一起跑，收尾時執行（當日審查/升格動作都完成後）。
+   - **做法（hash-diff，避免整包重傳）**：讀 `memory/_drive-sync-manifest.json`（`relative-path → sha256`）→ 對 `memory/` 現況重新計算 hash（排除 `_auto-quarantine/`、點檔）→ 比對出新增或變動的檔案 → 對每個變動檔，先用 Drive `search_files`（`parentId` 限定對應資料夾 + `title =` 檔名）找是否已存在：存在就 `update_file`，不存在才 `create_file`（避免重複建檔）→ 全部完成後重寫 manifest（更新變動檔的 hash、`last_synced` 日期）存回 `memory/_drive-sync-manifest.json`。
+   - **失敗處理**：單檔上傳失敗不中斷整批，記錄失敗清單於當日 recap，manifest 只更新成功的部分（讓下次重試只抓真正失敗的檔）。
+   - **範圍調整**：只有使用者能改同步範圍或頻率；AI 不得自行擴大或縮小白名單。
+
 ## 9. 防入口檔肥大與防四套漂移
 
 單一真源原則與檢查清單統一寫在 `entry-files-alignment.md`（第 1、5 節），本檔不重複——**本協議自己也遵守「改本體不改副本」**。
